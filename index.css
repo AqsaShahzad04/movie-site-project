@@ -1,0 +1,336 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    background: #1C1C1C;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+    color: white;
+}
+
+.site-container {
+    width: 550px;
+    height: 779px;
+    margin: 0 auto;
+    background-color: #121212;
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    width: 100%;
+    height: 208px;
+    display: flex;
+    justify-content: space-between;
+    padding: 2.75em 2em;
+    background: url('imgs/nav-bg.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: top;
+    background-blend-mode: overlay;
+}
+
+nav h1 {
+    font-size: 2.674rem;
+    font-weight: 900;
+    /* 🔧 FIX: Prevent nav title overflow */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 300px; /* Adjust based on your design */
+}
+
+nav p {
+    font-size: 0.875rem;
+    margin-top: 4em;
+    font-weight: 700;
+    /* 🔧 FIX: Prevent nav paragraph overflow */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 200px; /* Adjust based on your design */
+}
+
+nav p a {
+    text-decoration: none;
+}
+
+#search-movie-section {
+    width: 462px;
+    height: 38px;
+    margin: 0 auto;
+    display: flex;
+    color: white;
+    padding: 0;
+    position: relative;
+    bottom: 1em;
+}
+
+#search-movie {
+    width: 342px;
+    height: 100%;
+    padding: 1em 2em;
+    color: #A5A5A5;
+    font-size: 1rem;
+    margin: 0;
+    border-collapse: collapse;
+    background-color: #2E2E2F;
+    border: none;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+#search-movie:focus {
+    outline: none;
+}
+
+#search-icon {
+    height: 16px;
+    position: absolute;
+    color: #A5A5A5;
+    z-index: 2;
+    margin: 9px;
+}
+
+#search-btn {
+    width: 120px;
+    height: 100%;
+    background-color: #4B4B4B;
+    color: #FFFFFF;
+    margin-bottom: 0;
+    text-align: center;
+    border: none;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+.movie-display-container {
+    width: 100%;
+    height: 530px;
+    margin-top: 0;
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 1em;
+}
+
+.starter {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.starter p {
+    color: #4B4B4B;
+}
+
+#cinema-icon {
+    font-size: 60px;
+    color: #2E2E2F;
+}
+
+.movie-display-container p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* 🔧 MAJOR FIX: Complete movie box overflow handling */
+.movie-box {
+    width: 461px;
+    margin: 1em auto;
+    height: 190px;
+    display: flex;
+    border-bottom: 2px solid #2C2C2C;
+    color: white;
+    /* 🔧 Ensure content doesn't overflow the box */
+    overflow: hidden;
+}
+
+.movie-box img {
+    width: 99px;
+    height: 147px;
+    margin-right: 1em;
+    /* 🔧 FIX: Ensure image fits properly */
+    object-fit: cover;
+    flex-shrink: 0; /* Prevent image from shrinking */
+}
+
+/* 🔧 FIX: Container for movie details to handle overflow */
+.movie-details {
+    flex: 1; /* Take remaining space */
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* Important: allows text to shrink */
+    overflow: hidden; /* Prevent details from overflowing */
+}
+
+.title {
+    display: flex;
+    gap: 1em;
+    align-items: flex-start;
+    margin-bottom: 0.5em;
+}
+
+.title h2 {
+    margin: 0;
+    padding: 0.5em 0 0;
+    /* 🔧 FIX: Prevent movie title overflow */
+    flex: 1;
+    min-width: 0; /* Allows shrinking */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 1rem; /* Slightly smaller to fit better */
+    line-height: 1.2;
+}
+
+.title p {
+    margin: 0;
+    padding: 0.5em 0 0;
+    font-size: 0.75rem;
+    padding-top: 1.75em;
+    /* 🔧 FIX: Prevent rating overflow */
+    white-space: nowrap;
+    flex-shrink: 0; /* Don't let rating shrink */
+    min-width: 40px; /* Ensure minimum space for rating */
+}
+
+.desc {
+    display: flex;
+    gap: 1.5em; /* Reduced gap to fit better */
+    color: white;
+    margin-bottom: 0.5em;
+    /* 🔧 FIX: Handle description overflow */
+    overflow: hidden;
+    flex-wrap: wrap; /* Allow wrapping on very small screens */
+}
+
+.desc p {
+    font-size: 0.75rem;
+    margin: 0;
+    /* 🔧 FIX: Prevent individual desc items from overflowing */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 80px; /* Prevent any single item from taking too much space */
+}
+
+/* 🔧 FIX: Special handling for add-movie button */
+.desc .add-movie {
+    max-width: none; /* Remove width restriction for button */
+    flex-shrink: 0; /* Don't shrink the button */
+}
+
+#add-icon ,.remove{
+    border: 2px solid white;
+    background-color: white;
+    color: black;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    transform: scale(1);
+    font-size: 0.75rem;
+    margin-right: 5px;
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+}
+#add-icon:active{
+     transform: scale(0.95);
+     /*Slightlysmaller*/
+     background-color: #000000;
+     color:white;
+     -webkit-transform: scale(0.95);
+     -moz-transform: scale(0.95);
+     -ms-transform: scale(0.95);
+     -o-transform: scale(0.95);
+}
+#add-icon:hover{
+    background-color: #000000;
+    color:white;
+    /* border:none; */
+    transform: scale(1.05); 
+}
+
+/* 🔧 MAJOR FIX: Plot text overflow handling */
+p.text {
+    font-size: 0.875rem;
+    margin-top: 0;
+    color: #A5A5A5;
+    /* 🔧 Multi-line text truncation */
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* Show max 4 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+    max-height: 5.2em; /* 4 lines × 1.3 line-height */
+    word-wrap: break-word;
+    hyphens: auto; /* Add hyphens for long words */
+}
+
+/* 🔧 RESPONSIVE ADJUSTMENTS: For smaller containers */
+@media (max-width: 580px) {
+    .site-container {
+        width: 100%;
+        max-width: 550px;
+    }
+    
+    .movie-box {
+        width: calc(100% - 2em);
+        margin: 1em;
+    }
+    
+    #search-movie-section {
+        width: calc(100% - 2em);
+        max-width: 462px;
+    }
+    
+    .title h2 {
+        font-size: 0.9rem; /* Even smaller on mobile */
+    }
+    
+    .desc {
+        gap: 1em; /* Smaller gap on mobile */
+    }
+    
+    .desc p {
+        max-width: 60px; /* Smaller max width on mobile */
+        font-size: 0.7rem;
+    }
+}
+
+/* 🔧 ADDITIONAL FIX: Handle very long words that might still overflow */
+.movie-box * {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* 🔧 FIX: Ensure no horizontal scrolling in the movie container */
+.movie-display-container {
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* 🔧 OPTIONAL: Hover effect to show full text */
+.movie-box:hover p.text {
+    -webkit-line-clamp: unset;
+    max-height: none;
+    transition: max-height 0.3s ease;
+    
+}
+
+/* 🔧 FIX: Loading and error messages */
+.movie-display-container > p {
+    text-align: center;
+    padding: 2em;
+    font-size: 1rem;
+    /* Handle long error messages */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
