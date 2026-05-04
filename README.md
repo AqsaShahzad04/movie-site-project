@@ -1,19 +1,36 @@
-# Getting Started
-Install the dependencies and run the project
-```
+# Movie Site — Browse & Watchlist App
+
+A two-page movie browsing app where you can explore movies and save your favourites to a personal watchlist.
+
+---
+
+## Features
+
+- Browse a curated list of movies with posters and details
+- Add movies to a persistent watchlist
+- Separate watchlist page to review saved films
+- Responsive layout
+
+---
+
+## Tech Stack
+
+HTML · CSS · JavaScript · Vite
+
+---
+
+## Getting Started
+
+```bash
 npm install
-npm start
+npm run dev
 ```
 
-Head over to https://vitejs.dev/ to learn more about configuring vite
-## About Scrimba
+---
 
-At Scrimba our goal is to create the best possible coding school at the cost of a gym membership! 💜
-If we succeed with this, it will give anyone who wants to become a software developer a realistic shot at succeeding, regardless of where they live and the size of their wallets 🎉
-The Fullstack Developer Path aims to teach you everything you need to become a Junior Developer, or you could take a deep-dive with one of our advanced courses 🚀
+## Pages
 
-- [Our courses](https://scrimba.com/courses)
-- [The Frontend Career Path](https://scrimba.com/fullstack-path-c0fullstack)
-- [Become a Scrimba Pro member](https://scrimba.com/pricing)
-
-Happy Coding!
+| File | Description |
+|------|-------------|
+| `index.html` | Movie browser — browse and add to watchlist |
+| `watchlist.html` | Saved movies — view and manage your list |
